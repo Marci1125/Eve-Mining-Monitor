@@ -2,30 +2,34 @@
 
 **Track your EVE Online mining fleet in one window.** EVE Mining Monitor reads local Gamelogs to estimate what each ship has mined, how much cargo space is left, and when the fleet might need to unload. It also estimates reprocessing value, keeps a fleet-wide mining history, and can warn you about cargo, rocks, or ships that need attention.
 
-**V2.18.13** · Windows and macOS · English and German Gamelogs
+**V3.0.0 · Stable release** · Windows and macOS · English and German Gamelogs
 
 | Platform | Download | Start |
 | --- | --- | --- |
-| Windows | [V2.18.13 Windows ZIP](https://github.com/Marci1125/Eve-Mining-Monitor/releases/download/v2.18.13/EVE-Mining-V2.18.13-Python-Share.zip) | Extract the ZIP and run **EVE-Mining.exe**. Python is bundled. |
-| macOS | [V2.18.13 macOS ZIP](https://github.com/Marci1125/Eve-Mining-Monitor/releases/download/v2.18.13/EVE-Mining-V2.18.13-macOS.zip) | Install Python 3.12 with Tk, extract the ZIP and open **Start EVE Mining.command**. The launcher installs the audio dependency on first launch. |
+| Windows | [V3.0.0 Windows ZIP](https://github.com/Marci1125/Eve-Mining-Monitor/releases/download/V3.0.0/EVE-Mining-V3.0.0-Windows.zip) | Extract the ZIP and run **EVE-Mining.exe**. Python is bundled. |
+| macOS | [V3.0.0 macOS ZIP](https://github.com/Marci1125/Eve-Mining-Monitor/releases/download/V3.0.0/EVE-Mining-V3.0.0-macOS.zip) | Install Python 3.12 with Tk, extract the ZIP and open **Start EVE Mining.command**. The launcher installs the audio dependency on first launch. |
 
 [Release history](https://github.com/Marci1125/Eve-Mining-Monitor/releases) · [Python for macOS](https://www.python.org/downloads/macos/)
 
 **User guide** · [First launch](#first-launch) · [Fleet profiles](#fleet-profiles) · [Fleet overview](#fleet-overview) · [Sessions](#sessions) · [Reprocess](#reprocess) · [Ledger](#ledger) · [Track Rock](#track-rock) · [Belt Estimate](#belt-estimate) · [Prices](#prices--janice) · [Alerts](#alerts) · [Display](#display-style) · [Languages](#languages) · [Update notifications](#update-notifications) · [Updating](#updating-and-sharing)
 
-## What changed from V2.18.10 to V2.18.13
+## V3.0.0 — First stable release
 
-- Added saved belt reference scans and remaining percentages overall and by material.
-- Added completion-time comparisons for Porpoise, Orca and Rorqual boosts.
-- Added optional GitHub release checks at startup, enabled by default, and a manual **Check now** button.
-- Added **Options → Updates**, a release notification and a clickable update link in the main window.
-- Extended the English and German tutorial to introduce the update settings.
+V3.0.0 brings together the tested fleet monitor, mining history, reprocessing estimates, belt tools and optional release notifications for Windows and macOS.
+
+### Changes since V2.18.13
+
+- Added total mined volume and estimated reprocessed BUY value to the Ledger summary.
+- Added an estimated reprocessed BUY column to the Ledger table.
+- Added graphical belt-reference bars showing remaining quantities in blue and depleted portions in grey.
+- Improved boost identification so observed cycle reductions above 47% are labelled as Rorqual boosts.
+- Updated version information and packages for the V3.0.0 stable release.
 
 ## First launch
 
 Extract the full ZIP into a writable folder. On your first launch without a profile, the tutorial highlights **Options**, guides you through selecting your Gamelogs folder and adding pilots, then introduces the main controls and settings. Use **Back** to revisit a step or **Skip tutorial** to set up on your own. The Reprocess example uses sample data.
 
-![V2.18.10 first-run tutorial with Options highlighted](screenshots/v21810-tutorial-start.png)
+![V3.0.0 first-run tutorial with Options highlighted](screenshots/v300-tutorial-start.png)
 
 ## Fleet profiles
 
@@ -34,19 +38,19 @@ Extract the full ZIP into a writable folder. On your first launch without a prof
 3. Choose a ship class and enter its actual in-game hold capacity, active laser count, and raw unboosted cycle time. A cycle time of **0** enables automatic learning. Set lasers to **0** for a boost-only pilot.
 4. Choose **ICE** or **ORE**, name the profile, and click **Save and activate profile**.
 
-![Fleet profiles showing a configured Gamelogs path and the tutorial instructions for editing pilots](screenshots/v21810-fleet-setup.png)
+![Fleet profiles showing a configured Gamelogs path and the tutorial instructions for editing pilots](screenshots/v300-fleet-setup.png)
 
 ### Edit several pilots together
 
 Use **Shift** to select a range or **Ctrl** (**Command** on macOS) to select individual rows. Click **Edit selected**, set the shared ship class, capacity, lasers or cycle time, and click **Apply**. A blank field keeps its existing value for each pilot. Click **Save and activate profile** to save the changes. Double-click a row to edit one pilot.
 
-![Bulk editor applying one ship setup to six selected pilots](screenshots/v21810-bulk-edit.png)
+![Bulk editor applying one ship setup to six selected pilots](screenshots/v300-bulk-edit.png)
 
 ## Fleet overview
 
 Choose your fleet profile and **ICE** or **ORE** from the main window. Each pilot shows cargo, free space, an estimated time to fill, recent yield and status. **Miners free** shows remaining mining capacity across the fleet and excludes boost-only ships. **Expand** adds cycle details, and **On top** keeps the monitor above other windows.
 
-![Main overview with six pilot gauges, cargo, fleet space, boost, ISK per hour and Track Rock](screenshots/v21810-track-rock.png)
+![Main overview with six pilot gauges, cargo, fleet space, boost, ISK per hour and Track Rock](screenshots/v300-track-rock.png)
 
 - **Cargo.** The monitor converts mined units to hold volume. Logged compression adjusts the occupied volume. In ICE mode the hold counts as full when it cannot fit another whole block.
 - **Colors.** Green shows normal cargo. Yellow flags a critical yield for 30 seconds. Orange marks the configured cargo alert threshold. Red warns at 95% or when another ice block will not fit. A short highlight marks a new cargo alert.
@@ -67,7 +71,7 @@ Open **Reprocess** to see the materials mined this session and their estimated r
 
 Quantities, volume, and available BUY or SELL values appear in the tables. Imported BUY prices take priority over bundled sample prices. The mined-material table uses compressed equivalents for price comparison.
 
-![Reprocess window showing mined materials, yield and estimated outputs](screenshots/v21810-reprocess.png)
+![Reprocess window showing mined materials, yield and estimated outputs](screenshots/v300-reprocess.png)
 
 ## Ledger
 
@@ -79,9 +83,11 @@ The horizontal chart shows every material in the selection, sorted by quantity, 
 
 **Critical bonus units are included in the total bar length.** Their share is highlighted at the right end in yellow for ice and turquoise for ore. The daily chart uses the same colors and bonus highlights. Hover over a chart to see quantities and critical bonus units.
 
-The table includes quantity, volume, **Crits**, **Bonus units** and **% extra**. **% extra** is the critical bonus divided by the regular quantity mined for that date and material. Critical counters start with logs read by V2.18.2 or later. Older saved totals can still appear without critical statistics.
+The summary shows total mined units, recorded crits, bonus units, **total volume in m³** and **estimated reprocessed BUY value in ISK** for the current selection. The table includes quantity, volume, **Crits**, **Bonus units**, **% extra** and **Est. reprocessed BUY (ISK)**. **% extra** is the critical bonus divided by the regular quantity mined for that date and material. Critical counters start with logs read by V2.18.2 or later. Older saved totals can still appear without critical statistics.
 
-![V2.18.10 Mining Ledger with the ice filter, material icons, colored bars, critical bonus highlights and UTC date controls](screenshots/v21810-ledger-crits.png)
+Reprocessed BUY estimates use **90.63% yield**, the currently loaded BUY prices and complete reprocessing batches, before fees. Quantities are pooled by material within the selected period or session. Values are allocated across the dated rows by quantity so the displayed row values add up to the total. The price date is shown beside the valuation information. Missing prices or unsupported materials are marked **partial**.
+
+![V3.0.0 Mining Ledger with the ice filter, material icons, colored bars, critical bonus highlights and UTC date controls](screenshots/v300-ledger-crits.png)
 
 ## Track Rock
 
@@ -89,17 +95,17 @@ Scan one target in EVE, click **Track Rock**, and enter the remaining number of 
 
 The remaining amount appears below the boost estimate. Use **Options → Alerts** to set the low-quantity warning threshold and a separate sound for depletion. The estimate works best when all matching yields come from one rock and the Gamelogs cover everyone mining it.
 
-![Track Rock dialog for entering the remaining units on a single target](screenshots/v21810-track-rock-setup.png)
+![Track Rock dialog for entering the remaining units on a single target](screenshots/v300-track-rock-setup.png)
 
 ## Belt Estimate
 
 Open **Belt Estimate** beside **Ledger** and paste a complete ice or ore survey scan.
 
-<img width="572" height="590" alt="Belt Estimate with saved scan percentages and Porpoise, Orca and Rorqual time comparisons" src="https://github.com/user-attachments/assets/15d69ab9-ea18-44e4-a1fd-226caa13d211" />
+![V3.0.0 Belt Estimate with reference bars and boost comparisons](screenshots/v300-belt-estimate.png)
 
 ### Reference scans and remaining percentage
 
-Click **Compare scan** to compare the pasted survey with the saved reference. The result shows the total remaining amount and a breakdown by material. The comparison can be used independently of the mining-time calculation.
+Click **Compare scan** to compare the pasted survey with the saved reference. The result shows the total remaining amount and a breakdown by material. Each bar uses **blue for the remaining quantity** and **grey for the depleted portion** relative to the saved reference. Material icons, quantities and percentages appear alongside the bars. The comparison can be used independently of the mining-time calculation.
 
 Use **Use scan as 100%** to save a reference for the current ICE or ORE mode. Paste a newer complete scan from the same belt to measure its remaining percentage. References are saved locally. An observed ICE reference is included with the tool.
 
@@ -127,7 +133,7 @@ In **Options → Prices / Janice**, click **Export price item list** to create `
 
 The export includes all 43 reprocessing products, including isotopes and moon ore products. Missing quotes can leave estimates partial. **Last Price update** turns red after seven days.
 
-![Prices and Janice tab with market price controls](screenshots/v21810-prices.png)
+![Prices and Janice tab with market price controls](screenshots/v300-prices.png)
 
 ## Alerts
 
@@ -135,20 +141,20 @@ Open **Options → Alerts** to enable, choose, test and set the volume for each 
 
 Click **Save alert settings** to apply changes. For custom audio, add an MP3 or WAV to **Sounds**, then click **Refresh sounds**. Set the cargo threshold in **Fleet profiles** and the rock threshold in **Alerts**.
 
-![Alerts tab with volume and sound controls for all five alerts](screenshots/v21810-alerts.png)
+![Alerts tab with volume and sound controls for all five alerts](screenshots/v300-alerts.png)
 
 ## Display Style
 
 Use **Options → Display Style** to select **Bars**, **Gauges**, or **Fleet Strip**, then click **Apply display style**. Gauges display compressed cargo as a dashed grey segment. Fleet Strip fits more pilots into compact tiles. Hover over a tile for details.
 
-![Display Style tab with Bars, Gauges and Fleet Strip previews](screenshots/v21810-display-style.png)
+![Display Style tab with Bars, Gauges and Fleet Strip previews](screenshots/v300-display-style.png)
 
 <details>
 <summary>See Bars and Fleet Strip in the main window</summary>
 
-![Bars showing individual cargo and ETA](screenshots/v21810-bars.png)
+![Bars showing individual cargo and ETA](screenshots/v300-bars.png)
 
-![Fleet Strip showing compact tiles for six pilots](screenshots/v21810-strip.png)
+![Fleet Strip showing compact tiles for six pilots](screenshots/v300-strip.png)
 
 </details>
 
@@ -156,7 +162,7 @@ Use **Options → Display Style** to select **Bars**, **Gauges**, or **Fleet Str
 
 Use **Options → Languages** to set English or German and restart the monitor to apply the interface language. The monitor automatically recognizes English and German Gamelogs. **Restart Tutorial** replays the guided setup at any time.
 
-![Languages tab with the Restart Tutorial button](screenshots/v21810-languages.png)
+![Languages tab with the Restart Tutorial button](screenshots/v300-languages.png)
 
 ## Update notifications
 
@@ -164,11 +170,18 @@ The monitor checks this repository's latest published release at startup and com
 
 When a newer release is available, a small notification offers **View update**, which opens the GitHub release page with the changelog and Windows and macOS downloads. The version label in the main window also becomes a clickable update link.
 
-<img width="619" height="304" alt="Update available notification linking to the GitHub release" src="https://github.com/user-attachments/assets/232a70eb-e1e5-47d3-bb31-d8fa4f164899" />
+![V3.0.0 update settings with startup checks and Check now](screenshots/v300-updates.png)
+
+<details>
+<summary>Example notification for a future release</summary>
+
+![Example V3.0.0 notification for a future update](screenshots/v300-update-notice.png)
+
+</details>
 
 Under **Options → Updates**, turn **Check for updates on startup** on or off, or click **Check now** to run a manual check. The choice is saved locally. The check runs in the background. Connection failures appear in the update settings.
 
-Checks use GitHub's public Releases API and need an internet connection. Users of an earlier version must install V2.18.13 or later once to receive these notifications.
+Checks use GitHub's public Releases API and need an internet connection. Install V3.0.0 to receive future release notifications.
 
 ## Updating and sharing
 
@@ -176,4 +189,4 @@ Close the old version, extract the new ZIP into a writable folder, and copy **EV
 
 The monitor reads local Gamelogs and uses bundled or manually imported prices. Optional release checks request public GitHub release information. View update opens the release page in your browser. The Windows build extracts its bundled Python runtime into the temporary directory at launch. Reprocessing data and additional item icons come from CCP’s static data and EVE Image Server.
 
-The Belt Estimate and update notification images show V2.18.13. Other screenshots illustrate the corresponding V2.18.10 views. The Ledger screenshot shows real mining history.
+Screenshots show V3.0.0 with neutral pilots and illustrative mining data. The update notification demonstrates a future release.
